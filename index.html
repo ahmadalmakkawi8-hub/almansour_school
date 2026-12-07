@@ -1,0 +1,386 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدارس المنصور الثانوية - الموقع التعريفي</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.85;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(135deg, #450a0a 0%, #991b1b 55%, #18181b 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 32px 20px;
+      border-bottom: 1px solid #27272a;
+    }
+    .logo-img {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      background-color: #ffffff;
+      border-radius: 50%;
+      padding: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      margin-bottom: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+      letter-spacing: 0.3px;
+    }
+    header p {
+      margin: 8px 0 0;
+      font-size: 16px;
+      color: #fecaca;
+    }
+    nav {
+      background-color: #111115;
+      border-bottom: 1px solid #27272a;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-btn {
+      background-color: #18181b;
+      color: #e4e4e7;
+      border: 1px solid #27272a;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover {
+      background-color: #27272a;
+      color: #fca5a5;
+      border-color: #991b1b;
+    }
+    .nav-btn.active {
+      background-color: #dc2626;
+      color: #ffffff;
+      border-color: #ef4444;
+      box-shadow: 0 0 14px rgba(220, 38, 38, 0.35);
+    }
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+    .page-panel {
+      display: none;
+      background-color: #141418;
+      border: 1px solid #27272a;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      animation: fadeIn 0.25s ease;
+    }
+    .page-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    h2 {
+      color: #f87171;
+      border-bottom: 2px solid #27272a;
+      padding-bottom: 10px;
+      margin-top: 0;
+      margin-bottom: 18px;
+      font-size: 24px;
+    }
+    p {
+      color: #e4e4e7;
+    }
+    .building-img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 16px;
+      border: 1px solid #27272a;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+    .school-video {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 12px;
+      background-color: #000000;
+      border: 1px solid #27272a;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+    }
+    ul {
+      padding-right: 22px;
+      margin: 0;
+    }
+    li {
+      margin-bottom: 12px;
+      color: #e4e4e7;
+    }
+    li strong {
+      color: #fca5a5;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    th, td {
+      border: 1px solid #27272a;
+      padding: 13px 14px;
+      text-align: right;
+    }
+    th {
+      background-color: #271114;
+      color: #fca5a5;
+      font-size: 15px;
+    }
+    td {
+      background-color: #18181d;
+      color: #e4e4e7;
+    }
+    .info-box {
+      background-color: #18181d;
+      border-right: 4px solid #dc2626;
+      border-top: 1px solid #27272a;
+      border-bottom: 1px solid #27272a;
+      border-left: 1px solid #27272a;
+      padding: 18px 22px;
+      border-radius: 10px;
+    }
+    .info-box p {
+      margin: 8px 0;
+    }
+    .btn-link {
+      display: inline-block;
+      margin-top: 10px;
+      margin-left: 10px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+    .btn-insta {
+      background: linear-gradient(135deg, #c026d3, #e11d48, #f59e0b);
+      color: #ffffff;
+    }
+    .btn-insta:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+    .btn-fb {
+      background-color: #1d4ed8;
+      color: #ffffff;
+    }
+    .btn-fb:hover {
+      background-color: #2563eb;
+      transform: translateY(-1px);
+    }
+    .btn-map {
+      background-color: #b91c1c;
+      color: #ffffff;
+    }
+    .btn-map:hover {
+      background-color: #dc2626;
+      transform: translateY(-1px);
+    }
+    a.inline-link {
+      color: #93c5fd;
+      word-break: break-all;
+    }
+    footer {
+      background-color: #111115;
+      border-top: 1px solid #27272a;
+      color: #a1a1aa;
+      text-align: center;
+      padding: 18px;
+      font-size: 14px;
+    }
+    footer strong {
+      color: #f4f4f5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- رأس الصفحة مع شعار المدرسة -->
+  <header>
+    <img src="logo.jpg" alt="شعار مدارس المنصور" class="logo-img">
+    <h1>مدارس المنصور الثانوية</h1>
+    <p>العلم والقيم والتميز - تأسست عام 1423 هـ / 2002 م</p>
+  </header>
+
+  <!-- قائمة التنقل بين الصفحات -->
+  <nav aria-label="تنقل الصفحات">
+    <button type="button" class="nav-btn active" data-page="about">عن المدرسة</button>
+    <button type="button" class="nav-btn" data-page="video-tour">فيديو تعريفي</button>
+    <button type="button" class="nav-btn" data-page="facilities">المرافق والأقسام</button>
+    <button type="button" class="nav-btn" data-page="activities">الأنشطة والمسابقات</button>
+    <button type="button" class="nav-btn" data-page="admin">الإدارة والتواصل</button>
+  </nav>
+
+  <!-- المحتوى الرئيسي (كل صفحة لحالها) -->
+  <main>
+
+    <!-- صفحة 1: نبذة عن المدرسة -->
+    <section id="about" class="page-panel active">
+      <h2>نبذة عن مدارس المنصور الثانوية</h2>
+      <p>
+        تأسست <strong>مدارس المنصور الثانوية</strong> عام <strong>2002 م (1423 هـ)</strong> في العاصمة <strong>عمّان - منطقة اللبينات</strong> لتكون صرحاً تعليمياً رائداً، وهي مدرسة خاصة مختلطة تسعى إلى توفير بيئة تعليمية آمنة ومحفزة تُنمّي مهارات الطلبة الأكاديمية والإبداعية، وتواكب التطور التكنولوجي الحديث.
+      </p>
+      <img src="building.jpg" alt="مبنى مدارس المنصور الثانوية" class="building-img">
+    </section>
+
+    <!-- صفحة 2: الفيديو التعريفي -->
+    <section id="video-tour" class="page-panel">
+      <h2>جولة تعريفية في مدارس المنصور</h2>
+      <p>شاهد الفيديو التعريفي لمدرستنا حيث يبدأ التميز ويزدهر الإبداع:</p>
+      <video controls class="school-video">
+        <source src="video.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+    </section>
+
+    <!-- صفحة 3: المرافق والأقسام -->
+    <section id="facilities" class="page-panel">
+      <h2>أبرز المرافق والأقسام</h2>
+      <ul>
+        <li><strong>مختبر الحاسوب:</strong> مجهز بأحدث الأجهزة لتعليم البرمجة والمهارات الرقمية.</li>
+        <li><strong>مختبر العلوم:</strong> يضم الأدوات والتجهيزات اللازمة لإجراء التجارب العلمية.</li>
+        <li><strong>المكتبة المدرسية:</strong> مساحة هادئة وغنية بالكتب والمراجع لتشجيع المطالعة والبحث.</li>
+        <li><strong>المسرح المدرسي:</strong> مخصص لإقامة الفعاليات الثقافية، الندوات، والعروض الطلابية.</li>
+        <li><strong>الملعب الرياضي:</strong> مجهز لممارسة مختلف الأنشطة والبطولات الرياضية.</li>
+      </ul>
+    </section>
+
+    <!-- صفحة 4: الأنشطة والمسابقات -->
+    <section id="activities" class="page-panel">
+      <h2>الأنشطة والمسابقات المدرسية</h2>
+      <table>
+        <tr>
+          <th>النشاط / المسابقة</th>
+          <th>الوصف والهدف</th>
+        </tr>
+        <tr>
+          <td><strong>الإذاعة المدرسية</strong></td>
+          <td>تنمية مهارات الإلقاء والثقة بالنفس وتقديم فقرات ثقافية صباحية.</td>
+        </tr>
+        <tr>
+          <td><strong>نادي البرمجة</strong></td>
+          <td>تعليم أساسيات البرمجة وتصميم المواقع وتطوير التفكير المنطقي.</td>
+        </tr>
+        <tr>
+          <td><strong>دوري كرة القدم</strong></td>
+          <td>تعزيز الروح الرياضية والعمل الجماعي والتنافس الشريف بين الطلبة.</td>
+        </tr>
+        <tr>
+          <td><strong>الرحلات العلمية</strong></td>
+          <td>ربط الجانب النظري بالواقع العملي من خلال زيارات ميدانية هادفة.</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- صفحة 5: الإدارة ومعلومات التواصل واللوكيشن والإنستغرام -->
+    <section id="admin" class="page-panel">
+      <h2>الإدارة المدرسية ومعلومات التواصل</h2>
+      <div class="info-box">
+        <p><strong>سنة التأسيس:</strong> 1423 هـ - 2002 م</p>
+        <p><strong>مدير المدرسة:</strong> الأستاذ مهند القيسي</p>
+        <p><strong>مديرة المدرسة:</strong> الأستاذة دلال الترتير</p>
+        <p><strong>الموقع:</strong> الأردن - عمّان / اللبينات</p>
+        <p>
+          <strong>اللوكيشن (خرائط جوجل):</strong>
+          <a class="inline-link" href="https://maps.app.goo.gl/PBtgz46SEdjGBg3s8?g_st=aw" target="_blank" rel="noopener noreferrer">
+            https://maps.app.goo.gl/PBtgz46SEdjGBg3s8?g_st=aw
+          </a>
+        </p>
+        <p><strong>رقم الهاتف:</strong> [0795960633]</p>
+        <p>
+          <strong>صفحة الفيسبوك الرسمية:</strong>
+          <a class="inline-link" href="https://www.facebook.com/share/1Kiw6cBB4n/" target="_blank" rel="noopener noreferrer">
+            https://www.facebook.com/share/1Kiw6cBB4n/
+          </a>
+        </p>
+        <p>
+          <strong>صفحة الإنستغرام الرسمية:</strong>
+          <a class="inline-link" href="https://www.instagram.com/almansour_school?gwpx=MXhhazE4cXVmbGpreQ==" target="_blank" rel="noopener noreferrer">
+            https://www.instagram.com/almansour_school?gwpx=MXhhazE4cXVmbGpreQ==
+          </a>
+        </p>
+        <div style="margin-top: 14px;">
+          <a class="btn-link btn-map" href="https://maps.app.goo.gl/PBtgz46SEdjGBg3s8?g_st=aw" target="_blank" rel="noopener noreferrer">
+            فتح الموقع على الخريطة
+          </a>
+          <a class="btn-link btn-fb" href="https://www.facebook.com/share/1Kiw6cBB4n/" target="_blank" rel="noopener noreferrer">
+            صفحة الفيسبوك
+          </a>
+          <a class="btn-link btn-insta" href="https://www.instagram.com/almansour_school?gwpx=MXhhazE4cXVmbGpreQ==" target="_blank" rel="noopener noreferrer">
+            صفحة الإنستغرام
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer>
+    <p>إعداد الطالب: <strong>أحمد فراس أحمد مكاوي</strong> - الصف العاشر</p>
+    <p>مشروع مادة الحاسوب (HTML) &copy; 2026 - مدارس المنصور الثانوية</p>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.nav-btn');
+    const panels = document.querySelectorAll('.page-panel');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-page');
+
+        buttons.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+
+        btn.classList.add('active');
+        const activePanel = document.getElementById(targetId);
+        if (activePanel) {
+          activePanel.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
